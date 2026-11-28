@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vértice Contabilidade — Contabilidade para pequenas empresas</title>
+<meta name="description" content="Abertura de empresa, contabilidade mensal, folha de pagamento e planejamento tributário para MEI, ME e EPP. Atendimento 100% online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a44;--navy2:#163a5c;--teal:#14b8a6;--teal2:#0d9488;--bg:#ffffff;--soft:#f3f7fa;--line:#e2e9ef;--txt:#10202f;--mut:#5b6b7a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;font-weight:700;padding:14px 26px;border-radius:10px;transition:background .15s,transform .15s}
+.btn:hover{background:var(--teal2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.4)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.kicker{color:var(--teal2);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+section{padding:96px 0}
+.h2{font-size:clamp(28px,3.6vw,42px);margin:10px 0 14px}
+.lead{color:var(--mut);font-size:18px;max-width:620px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--navy)}
+.logo svg{flex:none}
+.menu{display:flex;gap:30px;font-weight:600;font-size:15px;color:var(--mut)}
+.menu a:hover{color:var(--navy)}
+nav .btn{padding:10px 18px;font-size:15px}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:96px 0 110px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-180px;top:-120px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.35),transparent 65%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:800;margin:16px 0 20px}
+.hero h1 span{color:#5eead4}
+.hero p{color:#c4d3e0;font-size:19px;max-width:560px}
+.hero .acts{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:7px 14px;border-radius:99px;font-size:14px;font-weight:600}
+.pill i{width:8px;height:8px;border-radius:50%;background:#5eead4}
+.painel{background:#fff;color:var(--txt);border-radius:20px;padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.painel h4{font-size:14px;color:var(--mut);font-weight:600}
+.painel .big{font-size:34px;font-weight:800;color:var(--navy);margin:4px 0 16px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin-bottom:18px}
+.bars div{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(var(--teal),#99f6e4)}
+.lin{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.lin b{color:var(--teal2)}
+/* numeros */
+.nums{background:var(--soft);padding:50px 0}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.nums b{display:block;font-size:40px;font-weight:800;color:var(--navy)}
+.nums span{color:var(--mut);font-size:15px}
+/* servicos */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.srv{border:1px solid var(--line);border-radius:18px;padding:30px;transition:box-shadow .2s,transform .2s,border-color .2s;background:#fff}
+.srv:hover{box-shadow:0 20px 40px -20px rgba(15,42,68,.25);transform:translateY(-3px);border-color:#b7e4de}
+.srv .ic{width:52px;height:52px;border-radius:14px;background:#e6faf7;display:grid;place-items:center;margin-bottom:18px}
+.srv h3{font-size:20px;margin-bottom:8px}
+.srv p{color:var(--mut);font-size:15.5px}
+/* sobre */
+.sobre{background:var(--soft)}
+.sobre .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.foto{aspect-ratio:4/3.4;border-radius:22px;background:linear-gradient(160deg,#cfe9f0,#9cc7d6);position:relative;overflow:hidden}
+.foto .mesa{position:absolute;bottom:0;left:0;right:0;height:30%;background:#7aa5b8}
+.foto .tela{position:absolute;left:18%;bottom:30%;width:46%;height:38%;background:var(--navy);border-radius:10px 10px 0 0;border:8px solid #2b4d6b;border-bottom:none}
+.foto .tela::after{content:"";position:absolute;inset:14px;background:repeating-linear-gradient(transparent 0 12px,rgba(94,234,212,.45) 12px 16px)}
+.foto .pl{position:absolute;right:12%;bottom:30%;width:60px;height:110px}
+.foto .pl::before{content:"";position:absolute;bottom:0;left:12px;width:36px;height:40px;background:#e8eef2;border-radius:4px 4px 8px 8px}
+.foto .pl::after{content:"";position:absolute;bottom:34px;left:0;width:60px;height:76px;background:radial-gradient(circle at 30% 60%,#2f9e77 30%,transparent 31%),radial-gradient(circle at 70% 40%,#3cb98b 32%,transparent 33%),radial-gradient(circle at 45% 25%,#2f9e77 28%,transparent 29%)}
+.foto .selo{position:absolute;top:22px;right:22px;background:#fff;border-radius:14px;padding:12px 16px;font-size:13px;font-weight:700;box-shadow:0 10px 20px -10px rgba(0,0,0,.3)}
+.foto .selo b{display:block;font-size:22px;color:var(--teal2)}
+.chk{list-style:none;display:grid;gap:12px;margin-top:24px}
+.chk li{display:flex;gap:12px;align-items:flex-start}
+.chk li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+/* depoimentos */
+.deps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.dep{border:1px solid var(--line);border-radius:18px;padding:28px;background:#fff}
+.dep p{font-size:16px;margin-bottom:20px}
+.dep .who{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mut)}
+.dep .who b{display:block;color:var(--txt)}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+/* contato */
+.contato{background:var(--navy);color:#fff}
+.contato .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px}
+.contato .lead{color:#c4d3e0}
+.info{list-style:none;margin-top:30px;display:grid;gap:18px}
+.info li{display:flex;gap:14px;align-items:center;color:#dbe6ef}
+.info .ic{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
+form{background:#fff;color:var(--txt);border-radius:20px;padding:32px;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);color:var(--txt);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:#fff}
+textarea{resize:vertical;min-height:100px}
+form .btn{justify-content:center;border:0;cursor:pointer;font-size:16px}
+.ok{display:none;text-align:center;padding:30px 10px}
+.ok b{display:block;font-size:22px;margin:10px 0 6px;color:var(--navy)}
+footer{background:#0a1e31;color:#8aa0b3;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.demo{color:#5eead4}
+.wpp{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.35);z-index:20;transition:transform .15s}
+.wpp:hover{transform:scale(1.08)}
+.burger{display:none;background:none;border:0;cursor:pointer}
+@media (max-width:900px){
+  .menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .menu a{padding:16px 20px;border-top:1px solid var(--line)}
+  nav .btn{display:none}
+  .burger{display:block}
+  .hero .wrap,.sobre .wrap,.contato .wrap{grid-template-columns:1fr}
+  .grid3,.deps{grid-template-columns:1fr}
+  .nums .wrap{grid-template-columns:repeat(2,1fr)}
+  .row{grid-template-columns:1fr}
+  section{padding:68px 0}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#0f2a44"/><path d="M8 10l9 15 9-15" fill="none" stroke="#14b8a6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Vértice</a>
+  <div class="menu" id="menu"><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a></div>
+  <a class="btn" href="#contato">Fale com um contador</a>
+  <button class="burger" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f2a44" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="pill"><i></i> Atendimento 100% online em todo o Brasil</span>
+    <h1>Contabilidade que deixa você <span>focar no negócio</span></h1>
+    <p>Abertura de empresa, impostos, folha e planejamento tributário para MEI, ME e EPP, com um contador dedicado e resposta em até 2 horas úteis.</p>
+    <div class="acts"><a class="btn" href="#contato">Pedir orçamento grátis</a><a class="btn ghost" href="#servicos">Ver serviços</a></div>
+  </div>
+  <div class="painel" aria-hidden="true">
+    <h4>Economia de impostos no ano</h4>
+    <div class="big">R$ 18.430</div>
+    <div class="bars"><div style="height:35%"></div><div style="height:48%"></div><div style="height:42%"></div><div style="height:63%"></div><div style="height:58%"></div><div style="height:80%"></div><div style="height:96%"></div></div>
+    <div class="lin"><span>Regime tributário revisado</span><b>✓ Simples Nacional</b></div>
+    <div class="lin"><span>Guias do mês</span><b>✓ Enviadas</b></div>
+    <div class="lin"><span>Folha de pagamento</span><b>✓ Processada</b></div>
+  </div>
+</div></header>
+
+<div class="nums"><div class="wrap">
+  <div><b>12 anos</b><span>de experiência</span></div>
+  <div><b>650+</b><span>empresas atendidas</span></div>
+  <div><b>2h</b><span>tempo médio de resposta</span></div>
+  <div><b>98%</b><span>de clientes satisfeitos</span></div>
+</div></div>
+
+<section id="servicos"><div class="wrap">
+  <span class="kicker">Serviços</span>
+  <h2 class="h2">Tudo o que sua empresa precisa, em um só lugar</h2>
+  <p class="lead">Do CNPJ ao balanço anual, cuidamos da parte chata para você cuidar dos clientes.</p>
+  <div class="grid3">
+    <div class="srv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div><h3>Abertura de empresa</h3><p>CNPJ, alvará e inscrições prontos em até 10 dias úteis, com a escolha certa de CNAE e regime.</p></div>
+    <div class="srv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><h3>Contabilidade mensal</h3><p>Escrituração, guias de impostos e relatórios simples para você entender os números.</p></div>
+    <div class="srv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg></div><h3>Folha de pagamento</h3><p>Admissões, férias, 13º e eSocial em dia, sem multa e sem dor de cabeça.</p></div>
+    <div class="srv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><h3>Planejamento tributário</h3><p>Análise do regime ideal para pagar menos imposto dentro da lei.</p></div>
+    <div class="srv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Regularização</h3><p>Empresa com pendências na Receita? Organizamos tudo e negociamos os débitos.</p></div>
+    <div class="srv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h3>Consultoria para MEI</h3><p>Declaração anual, limite de faturamento e a hora certa de virar ME.</p></div>
+  </div>
+</div></section>
+
+<section class="sobre" id="sobre"><div class="wrap">
+  <div class="foto" aria-hidden="true"><div class="mesa"></div><div class="tela"></div><div class="pl"></div><div class="selo"><b>CRC ativo</b>Registro regular</div></div>
+  <div>
+    <span class="kicker">Sobre nós</span>
+    <h2 class="h2">Contadores de verdade, não um robô</h2>
+    <p class="lead">A Vértice nasceu para dar à pequena empresa o mesmo atendimento que as grandes têm: um contador que conhece o seu negócio pelo nome.</p>
+    <ul class="chk">
+      <li>Contador dedicado, que fala a sua língua</li>
+      <li>Plataforma online com todos os documentos e guias</li>
+      <li>Atendimento por WhatsApp, e-mail e videochamada</li>
+      <li>Preço fixo mensal, sem surpresa na fatura</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="clientes"><div class="wrap">
+  <span class="kicker">Clientes</span>
+  <h2 class="h2">Quem confia na Vértice</h2>
+  <div class="deps">
+    <div class="dep"><p>"Trocamos de contabilidade e em 3 meses a economia de imposto pagou o ano inteiro de mensalidade."</p><div class="who"><div class="av" style="background:#0f2a44">AP</div><div><b>Ana Paula R.</b>Clínica de estética</div></div></div>
+    <div class="dep"><p>"Abri meu CNPJ em uma semana, sem sair de casa. Qualquer dúvida eles respondem no mesmo dia."</p><div class="who"><div class="av" style="background:#14b8a6">MT</div><div><b>Marcos T.</b>Desenvolvedor autônomo</div></div></div>
+    <div class="dep"><p>"A folha dos 18 funcionários sempre em dia. Finalmente parei de me preocupar com o eSocial."</p><div class="who"><div class="av" style="background:#f59e0b">LF</div><div><b>Luciana F.</b>Restaurante</div></div></div>
+  </div>
+</div></section>
+
+<section class="contato" id="contato"><div class="wrap">
+  <div>
+    <span class="kicker" style="color:#5eead4">Contato</span>
+    <h2 class="h2">Peça um orçamento sem compromisso</h2>
+    <p class="lead">Conte um pouco sobre sua empresa e um contador retorna em até 2 horas úteis.</p>
+    <ul class="info">
+      <li><span class="ic">📞</span>(11) 0000-0000</li>
+      <li><span class="ic">✉️</span>contato@verticecontabil.exemplo</li>
+      <li><span class="ic">📍</span>Av. Exemplo, 1000 · São Paulo/SP</li>
+    </ul>
+  </div>
+  <form id="form" novalidate>
+    <div id="campos" style="display:grid;gap:16px">
+      <div class="row"><label>Nome<input name="nome" required placeholder="Seu nome"></label><label>WhatsApp<input name="tel" required placeholder="(11) 90000-0000" inputmode="tel"></label></div>
+      <label>E-mail<input name="email" type="email" required placeholder="voce@empresa.com"></label>
+      <div class="row"><label>Tipo de empresa<select name="tipo"><option>MEI</option><option>Microempresa (ME)</option><option>Pequena empresa (EPP)</option><option>Ainda vou abrir</option></select></label><label>Funcionários<select name="func"><option>Nenhum</option><option>1 a 5</option><option>6 a 20</option><option>Mais de 20</option></select></label></div>
+      <label>Mensagem<textarea name="msg" placeholder="Como podemos ajudar?"></textarea></label>
+      <button class="btn" type="submit">Enviar pedido de orçamento</button>
+    </div>
+    <div class="ok" id="ok"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><b>Pedido recebido!</b><span style="color:var(--mut)">Um contador vai falar com você em até 2 horas úteis.</span></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Vértice Contabilidade · CNPJ 00.000.000/0001-00</span><span class="demo">Projeto demonstrativo de portfólio: empresa e dados fictícios.</span></div></footer>
+<a class="wpp" href="#contato" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+// formulário de demonstração: valida, dispara evento de lead e mostra confirmação (sem backend)
+window.dataLayer=window.dataLayer||[];
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target, ok=true;
+  ['nome','tel','email'].forEach(function(n){
+    var el=f.elements[n], v=el.value.trim();
+    var bad=!v||(n==='email'&&!/^\S+@\S+\.\S+$/.test(v));
+    el.style.borderColor=bad?'#ef4444':''; if(bad) ok=false;
+  });
+  if(!ok) return;
+  dataLayer.push({event:'generate_lead',form:'orcamento',tipo_empresa:f.elements.tipo.value});
+  document.getElementById('campos').style.display='none';
+  document.getElementById('ok').style.display='block';
+});
+</script>
+</body>
+</html>

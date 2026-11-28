@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brayan Gualico — Desenvolvedor Web Full-Stack</title>
+<meta name="description" content="Desenvolvedor Full-Stack (Laravel + React). Sites, landing pages, páginas de vendas e rastreamento de conversão (GA4, Google Ads, Meta CAPI).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f17;--bg2:#111726;--card:#151c2c;--line:#243049;--txt:#eef2f8;--mut:#93a0b8;--acc:#6d8bff;--acc2:#38d6b4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace}
+nav{padding:24px 0}
+nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.me{font-weight:800;font-size:18px}
+.me span{color:var(--acc)}
+nav .links{display:flex;gap:26px;font-size:15px;color:var(--mut);font-weight:500}
+nav .links a:hover{color:var(--txt)}
+.hero{padding:70px 0 80px;position:relative}
+.hero::before{content:"";position:absolute;inset:-100px 0 auto;height:500px;background:radial-gradient(ellipse at 30% 0%,rgba(109,139,255,.18),transparent 60%);pointer-events:none}
+.disp{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--acc2);background:rgba(56,214,180,.08);border:1px solid rgba(56,214,180,.25);padding:6px 14px;border-radius:99px}
+.disp i{width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px rgba(56,214,180,.2)}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:22px 0;max-width:880px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:19px;color:var(--mut);max-width:640px}
+.acts{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:14px 24px;border-radius:12px;background:var(--acc);color:#fff;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:#5a78f0}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.sec:hover{background:var(--card)}
+.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+.stack span{font-size:13px;color:var(--mut);border:1px solid var(--line);background:var(--bg2);padding:6px 12px;border-radius:8px}
+section{padding:80px 0}
+.tit{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px;flex-wrap:wrap}
+.tit small{color:var(--acc);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.tit h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.02em;margin-top:6px}
+.tit p{color:var(--mut);max-width:420px}
+.proj{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;margin-bottom:28px}
+.proj:nth-child(even){grid-template-columns:1fr 1.25fr}
+.proj:nth-child(even) .shot{order:2}
+.shot{display:block;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/10}
+.shot .dots{position:absolute;top:0;left:0;right:0;height:30px;background:#1b2335;display:flex;align-items:center;gap:6px;padding:0 12px;z-index:2}
+.shot .dots i{width:10px;height:10px;border-radius:50%;background:#3a4560}
+.shot .dots i:nth-child(1){background:#ff5f57}.shot .dots i:nth-child(2){background:#febc2e}.shot .dots i:nth-child(3){background:#28c840}
+.shot .dots span{margin-left:10px;font-size:11px;color:var(--mut)}
+.shot .frame{position:absolute;top:30px;left:0;width:1280px;height:calc((100% - 30px) / var(--k));transform:scale(var(--k));transform-origin:0 0;border:0;pointer-events:none;background:#fff}
+.shot .ver{position:absolute;inset:30px 0 0;display:grid;place-items:center;background:rgba(11,15,23,.0);color:#fff;font-weight:700;opacity:0;transition:opacity .2s,background .2s;z-index:3}
+.shot:hover .ver{opacity:1;background:rgba(11,15,23,.55)}
+.info .tipo{font-size:13px;color:var(--acc2);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.info h3{font-size:28px;letter-spacing:-.02em;margin:8px 0 12px}
+.info p{color:var(--mut)}
+.info ul{list-style:none;margin:20px 0 24px;display:grid;gap:9px}
+.info li{display:flex;gap:10px;font-size:15px}
+.info li::before{content:"→";color:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tags span{font-size:12px;background:var(--bg2);border:1px solid var(--line);padding:4px 10px;border-radius:6px;color:var(--mut)}
+.srv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.s .ic{font-size:26px}
+.s h3{font-size:19px;margin:12px 0 8px}
+.s p{color:var(--mut);font-size:15px}
+.cta{text-align:center;background:linear-gradient(135deg,rgba(109,139,255,.15),rgba(56,214,180,.1));border:1px solid var(--line);border-radius:28px;padding:64px 24px}
+.cta h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;margin-bottom:12px}
+.cta p{color:var(--mut);margin-bottom:30px}
+.cta .acts{justify-content:center}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 20px}
+@media (max-width:880px){
+  nav .links{display:none}
+  .proj,.proj:nth-child(even){grid-template-columns:1fr;padding:18px;gap:24px}
+  .proj:nth-child(even) .shot{order:0}
+  .srv{grid-template-columns:1fr}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="me">Brayan<span>.</span>dev</div><div class="links"><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="disp"><i></i> Disponível para projetos e vagas remotas</span>
+  <h1>Sites e páginas que <em>carregam rápido</em>, convertem e medem cada venda.</h1>
+  <p>Sou desenvolvedor Full-Stack (Laravel + React). Crio landing pages, páginas de vendas e sites institucionais, e deixo o rastreamento de conversão pronto: GA4, Google Ads, Meta Pixel e API de Conversões.</p>
+  <div class="acts"><a class="btn" href="#projetos">Ver projetos</a><a class="btn sec" href="#contato">Falar comigo</a></div>
+  <div class="stack mono"><span>HTML · CSS · JavaScript</span><span>PHP · Laravel</span><span>React</span><span>WordPress · Elementor</span><span>GA4 · GTM</span><span>Google Ads</span><span>Meta CAPI</span><span>Cloudflare · cPanel · Hostinger</span></div>
+</div></header>
+
+<section id="projetos"><div class="wrap">
+  <div class="tit"><div><small>Portfólio</small><h2>Projetos demonstrativos</h2></div><p>Marcas fictícias, código real. Cada página é responsiva, leve e já dispara eventos de conversão.</p></div>
+
+  <article class="proj">
+    <a class="shot" href="vendas/" target="_blank" rel="noopener"><div class="dots"><i></i><i></i><i></i><span>lume · página de vendas</span></div><iframe class="frame" scrolling="no" src="vendas/" loading="lazy" tabindex="-1" title="Prévia da página de vendas"></iframe><div class="ver">Abrir página ↗</div></a>
+    <div class="info">
+      <span class="tipo">Página de vendas</span>
+      <h3>Lume — curso online</h3>
+      <p>Página longa para infoproduto, pensada para tráfego pago: promessa clara, quebra de objeções, oferta e garantia.</p>
+      <ul><li>Oferta com preço, parcelamento e contador</li><li>CTA fixo no celular e FAQ em acordeão</li><li>Evento <span class="mono">begin_checkout</span> em cada botão</li></ul>
+      <div class="tags mono"><span>HTML</span><span>CSS</span><span>JS</span><span>dataLayer</span></div>
+      <a class="btn sec" href="vendas/" target="_blank" rel="noopener">Ver ao vivo ↗</a>
+    </div>
+  </article>
+
+  <article class="proj">
+    <a class="shot" href="institucional/" target="_blank" rel="noopener"><div class="dots"><i></i><i></i><i></i><span>vértice · site institucional</span></div><iframe class="frame" scrolling="no" src="institucional/" loading="lazy" tabindex="-1" title="Prévia do site institucional"></iframe><div class="ver">Abrir página ↗</div></a>
+    <div class="info">
+      <span class="tipo">Site institucional</span>
+      <h3>Vértice Contabilidade</h3>
+      <p>Site de empresa de serviços, com menu fixo, serviços, prova social e formulário de orçamento.</p>
+      <ul><li>Menu responsivo e botão de WhatsApp</li><li>Formulário com validação e confirmação</li><li>Evento <span class="mono">generate_lead</span> no envio</li></ul>
+      <div class="tags mono"><span>HTML</span><span>CSS</span><span>JS</span><span>SVG</span></div>
+      <a class="btn sec" href="institucional/" target="_blank" rel="noopener">Ver ao vivo ↗</a>
+    </div>
+  </article>
+
+  <article class="proj">
+    <a class="shot" href="captura/" target="_blank" rel="noopener"><div class="dots"><i></i><i></i><i></i><span>prato verde · página de captura</span></div><iframe class="frame" scrolling="no" src="captura/" loading="lazy" tabindex="-1" title="Prévia da página de captura"></iframe><div class="ver">Abrir página ↗</div></a>
+    <div class="info">
+      <span class="tipo">Página de captura</span>
+      <h3>Prato Verde — e-book grátis</h3>
+      <p>Página de captura de leads: formulário curto acima da dobra, prévia do conteúdo e tela de obrigado.</p>
+      <ul><li>Guarda UTMs, gclid e fbclid junto com o lead</li><li>Validação amigável e estado de envio</li><li>Evento <span class="mono">generate_lead</span> com a origem</li></ul>
+      <div class="tags mono"><span>HTML</span><span>CSS</span><span>JS</span><span>UTMs</span></div>
+      <a class="btn sec" href="captura/" target="_blank" rel="noopener">Ver ao vivo ↗</a>
+    </div>
+  </article>
+</div></section>
+
+<section id="servicos"><div class="wrap">
+  <div class="tit"><div><small>Serviços</small><h2>O que eu faço</h2></div></div>
+  <div class="srv">
+    <div class="s"><div class="ic">⚡</div><h3>Landing pages e páginas de vendas</h3><p>HTML leve ou WordPress/Elementor, mobile first, com a sua copy e identidade.</p></div>
+    <div class="s"><div class="ic">📈</div><h3>Rastreamento de conversão</h3><p>GA4, Google Tag Manager, conversões do Google Ads e Meta Pixel + CAPI, testados antes da entrega.</p></div>
+    <div class="s"><div class="ic">🛠️</div><h3>Sistemas e integrações</h3><p>Painéis em Laravel + React, integrações de API, automações e manutenção de sites.</p></div>
+  </div>
+</div></section>
+
+<section id="contato"><div class="wrap">
+  <div class="cta">
+    <h2>Vamos tirar seu projeto do papel?</h2>
+    <p>Respondo no mesmo dia. Orçamento sem compromisso.</p>
+    <div class="acts">
+      <a class="btn" href="#" id="wpp">WhatsApp</a>
+      <a class="btn sec" href="#" id="mail">E-mail</a>
+      <a class="btn sec" href="#" id="lnk">LinkedIn</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© 2026 Brayan Gualico · Projetos desta página são demonstrativos, com marcas fictícias.</footer>
+
+<script>
+// ajusta a escala das prévias ao tamanho do card
+function escala(){document.querySelectorAll('.shot').forEach(function(s){s.style.setProperty('--k',s.clientWidth/1280)})}
+escala(); addEventListener('resize',escala);
+</script>
+</body>
+</html>
